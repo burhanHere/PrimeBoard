@@ -1,0 +1,16 @@
+.btn-container {
+  display: flex;
+  align-items: center;
+  justify-content: right;
+  gap: 0.5rem;
+}
+
+/* Responsive changes for smaller screens */
+@media (max-width: 600px) {
+  .btn-container {
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch; /* Full width buttons */
+    gap: 0.75rem;
+  }
+}

@@ -1,0 +1,41 @@
+<h1 class="title-h1">
+  {{ title }}
+</h1>
+<p-button
+  icon="pi pi-home"
+  aria-label="Save"
+  severity="info"
+  (onClick)="goToList()"
+/>
+<div class="details-wrapper">
+  <p-card styleClass="details-card">
+    <ng-template pTemplate="header">
+      <div
+        class="flex justify-between items-start flex-col sm:flex-row sm:items-center gap-2"
+      >
+        <h2 class="text-2xl font-semibold text-white m-0">
+          {{ targetTask.title }}
+        </h2>
+        <p-tag value="ID: {{ targetTask.id }}" severity="info"></p-tag>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="content">
+      <p-divider type="solid"></p-divider>
+
+      <div class="mb-3 text-sm text-gray-300">
+        <i class="pi pi-calendar mr-2"></i>
+        {{ targetTask.createdDate | date : "dd MMMM, yyyy" }}
+        <span class="mx-2" style="padding-left: 1.5rem; padding-right: 1.5rem"
+          >|</span
+        >
+        <i class="pi pi-clock mr-2"></i>
+        {{ targetTask.createdDate | date : "shortTime" }}
+      </div>
+
+      <p class="text-base text-white leading-relaxed">
+        {{ targetTask.description }}
+      </p>
+    </ng-template>
+  </p-card>
+</div>

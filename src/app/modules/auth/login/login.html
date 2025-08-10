@@ -1,0 +1,56 @@
+<form [formGroup]="loginForm" (ngSubmit)="login()">
+  <p-card header="Login" [style]="{ width: '25rem' }">
+    <div class="from-control-group">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        pInputText
+        formControlName="email"
+        [style]="{ width: '100%' }"
+        name="email"
+        placeholder="Enter your email"
+      />
+      <div class="form-control-error">
+        @if(this.loginForm.get('email')?.touched &&
+        this.loginForm.get('email')?.errors?.['required']) {
+        <span class="error-message">Email is required.</span>
+        } @if(this.loginForm.get('email')?.touched &&
+        this.loginForm.get('email')?.errors?.['email']) {
+        <span class="error-message">Please enter a valid email address.</span>
+        }
+      </div>
+    </div>
+    <div class="from-control-group">
+      <label for="Password">Password</label>
+      <input
+        type="password"
+        pInputText
+        formControlName="password"
+        [style]="{
+          width: '100%'
+        }"
+        name="password"
+        placeholder="Enter your Password"
+      />
+      <div class="form-control-error">
+        @if(this.loginForm.get('password')?.touched &&
+        this.loginForm.get('password')?.errors?.['required']) {
+        <span class="error-message">Password is required.</span>
+        }
+      </div>
+    </div>
+    <p-button
+      label="Login"
+      [style]="{ width: '100%' }"
+      type="submit"
+      [disabled]="!loginForm.valid"
+    />
+    <div style="margin-top: 2%">
+      Not a member? <a routerLink="/auth/register">Register</a>
+    </div>
+  </p-card>
+</form>
+
+<p-toast
+  [breakpoints]="{ '920px': { width: '100%', right: '0', left: '0' } }"
+/>

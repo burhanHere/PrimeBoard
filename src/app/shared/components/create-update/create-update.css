@@ -1,0 +1,24 @@
+form {
+  display: grid;
+  width: 100%;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.from-control-group {
+  width: 100%;
+  display: block;
+}
+
+.from-control-group input,
+.from-control-group textarea,
+.from-control-group ::ng-deep .p-inputtext {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-control-error {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: rgb(237, 104, 104);
+}

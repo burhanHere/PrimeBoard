@@ -1,0 +1,13 @@
+<p-dialog
+  [header]="message"
+  [modal]="true"
+  [style]="{ width: '25rem' }"
+  (onHide)="emitClose()"
+  [(visible)]="visible"
+  [closable]="false"
+>
+  <div class="btn-container">
+    <p-button label="Yes" severity="secondary" (click)="action(true)" />
+    <p-button label="No" severity="secondary" (click)="action(false)" />
+  </div>
+</p-dialog>

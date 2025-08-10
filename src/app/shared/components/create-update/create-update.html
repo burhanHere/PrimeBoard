@@ -1,0 +1,47 @@
+<p-dialog
+  header="Update Task"
+  [modal]="true"
+  [style]="{ width: '25rem' }"
+  (onHide)="emitClose()"
+  [(visible)]="visible"
+>
+  <form [formGroup]="createUpdateFrom" (ngSubmit)="submit()">
+    @for (item of formControls; track $index) { @if(item?.type==="text"){
+    <p-floatlabel variant="on" class="from-control-group">
+      <input
+        pInputText
+        [id]="item?.formControlName"
+        [type]="item?.type"
+        [formControlName]="item?.formControlName"
+        autocomplete="off"
+      />
+      <label for="on_label">{{ item?.placeholder }}</label>
+    </p-floatlabel>
+    } @else if(item?.type==="textarea"){
+    <p-floatlabel variant="on" class="from-control-group">
+      <textarea
+        pTextarea
+        [id]="item?.formControlName"
+        rows="5"
+        cols="30"
+        style="resize: none"
+        class="h-full"
+        [formControlName]="item?.formControlName"
+      ></textarea>
+      <label for="on_label">{{ item?.placeholder }}</label>
+    </p-floatlabel>
+    } }
+    <br />
+    <div
+      class="flex justify-center gap-2"
+      style="display: grid; align-content: center; justify-items: center"
+    >
+      <p-button
+        label="Add Task"
+        severity="secondary"
+        type="submit"
+        [disabled]="!createUpdateFrom.valid"
+      />
+    </div>
+  </form>
+</p-dialog>

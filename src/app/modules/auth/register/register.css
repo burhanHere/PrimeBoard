@@ -1,0 +1,21 @@
+.from-control-group {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.form-control-error {
+  margin-top: 0.5rem;
+  color: rgb(237, 104, 104);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .from-control-group {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-control-error {
+    font-size: 0.875rem; /* Slightly smaller error text */
+  }
+}

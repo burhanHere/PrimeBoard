@@ -1,0 +1,86 @@
+<form [formGroup]="registerForm" (ngSubmit)="register()">
+  <p-card header="Register" [style]="{ width: '25rem' }">
+    <div class="from-control-group">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        pInputText
+        formControlName="email"
+        [style]="{ width: '100%' }"
+        name="email"
+        placeholder="Enter your email"
+      />
+      <div class="form-control-error">
+        @if(this.registerForm.get('email')?.touched &&
+        this.registerForm.get('email')?.errors?.['required']) {
+        <span>Email is required.</span>
+        } @if(this.registerForm.get('email')?.touched &&
+        this.registerForm.get('email')?.errors?.['email']) {
+        <span>Please enter a valid email address.</span>
+        }
+      </div>
+    </div>
+    <div class="from-control-group">
+      <label for="Password">Password</label>
+      <input
+        type="password"
+        pInputText
+        formControlName="password"
+        [style]="{
+          width: '100%'
+        }"
+        name="password"
+        placeholder="Enter your Password"
+      />
+      <div class="form-control-error">
+        @if(this.registerForm.get('password')?.touched &&
+        this.registerForm.get('password')?.errors?.['required']) {
+        <span>Password is required.</span>
+        } @if(this.registerForm.get('password')?.touched &&
+        this.registerForm.get('password')?.errors?.['pattern']) {
+        <span
+          >Password must be at least 8 characters long and include at least one
+          uppercase letter, one lowercase letter, and one number. Only letters
+          and numbers are allowed.</span
+        >
+        }
+      </div>
+    </div>
+    <div class="from-control-group">
+      <label for="Password">Confirm Password</label>
+      <input
+        type="password"
+        pInputText
+        formControlName="confirmPassword"
+        [style]="{
+          width: '100%'
+        }"
+        name="confirmPassword"
+        placeholder="Enter your Password again"
+      />
+      <div class="form-control-error">
+        @if(this.registerForm.get('confirmPassword')?.touched &&
+        (this.registerForm.get('confirmPassword')?.errors?.['required']||
+        this.registerForm.get('confirmPassword')?.errors?.['valueMisMatch'])) {
+        <span>Confirm Password is not same as password.</span>
+        }
+      </div>
+    </div>
+    <p-toast
+      [breakpoints]="{ '920px': { width: '100%', right: '0', left: '0' } }"
+    />
+    <p-button
+      label="Register"
+      [style]="{ width: '100%' }"
+      type="submit"
+      [disabled]="!registerForm.valid"
+    />
+    <div style="margin-top: 2%">
+      Already a member? <a routerLink="/auth/login">Login</a>
+    </div>
+  </p-card>
+</form>
+
+<p-toast
+  [breakpoints]="{ '920px': { width: '100%', right: '0', left: '0' } }"
+/>u

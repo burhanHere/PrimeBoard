@@ -1,0 +1,97 @@
+<div class="main-div">
+  <h1>
+    {{ title }}
+  </h1>
+  <div
+    class="btn-container"
+    style="align-items: center; justify-content: right"
+  >
+    <p-button
+      label="Add Product"
+      icon="pi pi-plus"
+      severity="success"
+      (onClick)="showCreateUpdateForCreate()"
+      *hasPersission="{ permissionName: 'CREATE_TASK' }"
+    ></p-button>
+    <p-button
+      label="Refresh"
+      icon="pi pi-refresh"
+      severity="secondary"
+      (onClick)="refresh()"
+    ></p-button>
+  </div>
+  <br />
+  <div class="table-container">
+    <p-table
+      [value]="(tasks | async) ?? []"
+      [tableStyle]="{ 'min-width': '50rem' }"
+      scrollable="true"
+      scrollHeight="600px"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th class="td-th">Id</th>
+          <th class="td-th">Created Date</th>
+          <th class="td-th" style="text-align: justify">Task</th>
+          <th class="td-th" style="text-align: center">Action</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-task>
+        <tr class="data-rows">
+          <td class="td-th" (click)="goToDetails(task)">{{ task.id }}</td>
+          <td class="td-th" (click)="goToDetails(task)">
+            {{ task.createdDate | date : "dd-MM-yyyy" }}
+          </td>
+          <td
+            class="td-th"
+            style="text-align: justify"
+            (click)="goToDetails(task)"
+          >
+            <b>{{ task.title }}</b>
+            <br />
+            <p style="font-weight: normal">
+              {{ task.description }}
+            </p>
+          </td>
+          <td class="td-th">
+            <div
+              class="btn-container"
+              style="align-items: center; justify-content: center"
+            >
+              <p-button
+                severity="info"
+                icon="pi pi-pencil"
+                (onClick)="showCreateUpdateForUpdate(task)"
+                *hasPersission="{ permissionName: 'UPDATE_TASK' }"
+              ></p-button>
+              <p-button
+                icon="pi pi-trash"
+                severity="danger"
+                (onClick)="showDelete(task)"
+                *hasPersission="{ permissionName: 'DELETE_TASK' }"
+              ></p-button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+<p-toast
+  [breakpoints]="{ '920px': { width: '100%', right: '0', left: '0' } }"
+/>
+
+@if(createUpdateVisibility){
+<app-create-update
+  (close)="createUpdateVisibility = $event"
+  [data]="createUpdateDataInput"
+  (formSubmitted)="onFormSubmited($event)"
+></app-create-update>
+}@if(deleteConfirmationVisibility){
+<app-confirmation-dialog
+  (close)="deleteConfirmationVisibility = $event"
+  (deleteConfirmation)="ondeleteConfirmationDialogClose($event)"
+  message="Are you sure you want to delete?"
+></app-confirmation-dialog>
+}

@@ -1,0 +1,59 @@
+{
+  "users": [
+    {
+      "id": "d040",
+      "email": "burhanburewala@gmail.com",
+      "password": "Burhan123"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "7",
+      "title": "Task 7",
+      "description": "This is the 'description' for task 7.",
+      "createdDate": "2024-01-07T16:00:00"
+    },
+    {
+      "id": "8",
+      "title": "Task 8",
+      "description": "This is the 'description' for task 8.",
+      "createdDate": "2024-01-08T17:00:00"
+    },
+    {
+      "id": "9",
+      "title": "Task 9",
+      "description": "This is the 'description' for task 9.",
+      "createdDate": "2024-01-09T18:00:00"
+    },
+    {
+      "id": "d5f1",
+      "title": "Burhan testing ",
+      "description": "Burhan is testing create function with NGRX.",
+      "createdDate": "2025-07-28T13:38:26.435Z"
+    },
+    {
+      "id": "741c",
+      "title": "Burhan testing again ",
+      "description": "some new task. testing with ngrx...",
+      "createdDate": "2025-07-28T13:50:38.538Z"
+    },
+    {
+      "id": "3137",
+      "title": "added task ",
+      "description": "task added using ngrx. update with ngrx. update with ngrx2.3.4,sahbvkd",
+      "createdDate": "2025-07-28T14:19:05.772Z"
+    },
+    {
+      "id": "d34e",
+      "title": "mango part at cafe",
+      "description": "mango party at 3.",
+      "createdDate": "2025-07-28T16:20:12.893Z"
+    },
+    {
+      "id": "28c1",
+      "title": "testing update ",
+      "description": "ali bhai is testing udpate ",
+      "createdDate": "2025-07-29T14:09:38.026Z"
+    }
+  ]
+}
